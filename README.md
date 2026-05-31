@@ -185,20 +185,114 @@ summary. Checkpoints are produced automatically by training (`models/<exp>.pt`).
 
 ## Running On Azure (GPU VM jobs)
 
-The `azure/` folder provisions one Ubuntu GPU VM, runs each experiment as a named **job**,
-and pulls results back. See `azure/README.md` for full details. Quick version:
+> **Important — Azure free accounts do NOT include GPU compute.** GPU VM families
+> (NC/ND/NV series) are blocked on free/trial subscriptions and require a paid plan plus a
+> manually approved **vCPU quota increase**. So the `azure/` scripts here are provided for
+> **learning and demonstration of a cloud job workflow only**. The actual experiment
+> results in this repo were produced on **local compute** (an NVIDIA RTX 4060 Laptop GPU),
+> not on Azure. If you have a paid subscription with GPU quota, the steps below will run the
+> full batch in the cloud; otherwise just run everything locally with `run_experiment.py`.
 
-```powershell
-.\azure\01_provision.ps1        # create GPU VM + NVIDIA driver
-.\azure\sync_up.ps1             # upload code
-# ssh in once: bash ~/dl_sem6_project/azure/02_setup_vm.sh
-.\azure\run_remote_jobs.ps1     # run all 12 jobs (or pass specific names)
-.\azure\sync_down.ps1           # pull logs/models/reports back
-.\azure\teardown.ps1            # delete resources (stops billing)
+The `azure/` folder treats each experiment as a named **job**. It provisions one Ubuntu GPU
+VM, syncs the repo up, runs the jobs, and pulls results back. Full detail lives in
+`azure/README.md`; here is the end-to-end guide.
+
+### Prerequisites
+- [Azure CLI](https://aka.ms/installazurecli) installed, then `az login`
+- A **paid** subscription with GPU quota for the chosen VM size (request a quota increase in
+  the portal under *Subscriptions → Usage + quotas* if `vm create` fails with a quota error)
+- An SSH client (`ssh`/`scp` ship with Windows 10/11; `rsync` optional but faster)
+
+### Step 1 — Configure
+Edit `azure/config.env` to set your resource group, region, and VM size:
+```ini
+RESOURCE_GROUP=dl-sem6-rg
+LOCATION=eastus
+VM_NAME=dl-sem6-gpu
+VM_SIZE=Standard_NC4as_T4_v3   # NVIDIA T4; change to your quota
+USE_SPOT=true                  # spot pricing ~60-90% cheaper (can be evicted)
+JOBS=exp1_baseline exp2_add_dropout ...   # default jobs (all 12)
 ```
 
-Each job logs to `azure/job_logs/<exp>.log` with a `manifest.tsv` status table. Defaults to
-a spot NVIDIA T4 (~\$0.2–0.5/hr); **always tear down when done.**
+### Step 2 — Provision the VM
+```powershell
+.\azure\01_provision.ps1
+```
+Creates the resource group, the GPU VM (Ubuntu 22.04), opens SSH port 22, installs the
+NVIDIA driver extension, and prints the **public IP**.
+
+### Step 3 — Upload the code
+```powershell
+.\azure\sync_up.ps1
+```
+Copies the repo to the VM (excludes `data/`, `logs/`, `models/`, `.venv` — those are
+regenerated on the VM).
+
+### Step 4 — Set up the Python env on the VM (one time)
+```powershell
+ssh azureuser@<PUBLIC_IP>
+bash ~/dl_sem6_project/azure/02_setup_vm.sh
+exit
+```
+Creates a venv, installs CUDA PyTorch + `requirements.txt`, and verifies
+`torch.cuda.is_available()`.
+
+### Step 5 — Run the jobs
+```powershell
+.\azure\run_remote_jobs.ps1                              # all 12 (the default JOBS)
+.\azure\run_remote_jobs.ps1 exp5_l2_regularization exp3_batch_norm   # a subset
+```
+On the VM the runner (`azure/03_run_jobs.sh`) executes one experiment per job, writing:
+- `azure/job_logs/<exp>.log` — full stdout/stderr per job
+- `azure/job_logs/manifest.tsv` — `job  status  seconds  started` table
+- `logs/`, `models/<exp>.pt`, `reports/` — the same artifacts as a local run
+
+Jobs run **sequentially** and the runner continues even if one fails, so a single bad job
+doesn't abort the batch.
+
+### Step 6 — Pull results back
+```powershell
+.\azure\sync_down.ps1
+```
+Downloads `logs/`, `models/`, `reports/`, `outputs/`, and `azure/job_logs/` to your machine.
+You can then view charts in `reports/` or run local inference:
+```powershell
+python inference.py --list-models
+```
+
+### Step 7 — Tear down (stop billing)
+```powershell
+.\azure\teardown.ps1
+```
+Deletes the resource group and everything in it. **Always do this when finished** — an
+allocated GPU VM keeps billing even when idle. Spot T4 runs roughly \$0.2–0.5/hr; all 12
+jobs typically finish in well under an hour.
+
+---
+
+## Understanding The Experiments
+
+Each experiment is one CNN configuration defined in `sequential_experiments.py`
+(`experiments_library`). A "run" does the full loop:
+
+1. **Load data** — CIFAR-10 train/val/test via `src/data_loader.py` (auto-downloaded).
+2. **Build model** — `ImageClassifier` (standard) or `LightweightClassifier` (mobile) from
+   `src/optimized_model.py`, configured by that experiment's `config`.
+3. **Train** — 15 epochs in `src/train_real_data.py`, logging per-epoch train/val loss and
+   accuracy, checking for **dead neurons** (forward hooks) and **over/underfitting** (the
+   train–val gap).
+4. **Save** — metrics + findings to `logs/<exp>/`, and a checkpoint to `models/<exp>.pt`.
+5. **Aggregate & visualize** — `run_experiment.py` then rebuilds `logs/all_results.json`,
+   the `reports/*.png` charts, and `reports/RESULTS_SUMMARY.txt`.
+
+**Reading the output:** the experiment prints per-epoch lines and a final fit-status tag —
+`[BALANCED]`, `[OVERFITTING]`, or `[UNDERFITTING]` — based on the val−train loss gap (see
+*Results Format* below). Compare experiments with `python sequential_experiments.py 13` or by
+opening the charts in `reports/`.
+
+**Changing an experiment:** edit its entry in `sequential_experiments.py` — e.g. adjust
+`conv_channels`, `dropout_rate`, `l2_reg`, `batch_size`, `optimizer`, or `epochs` — then
+re-run `python run_experiment.py <name>`.
 
 ---
 
