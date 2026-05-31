@@ -19,6 +19,74 @@ The project is structured as **sequential trial-and-error experiments** — run 
 
 ---
 
+## Getting Started
+
+### 1. Clone the repo
+```powershell
+git clone https://github.com/Ritesh4371/dl-project.git
+cd dl-project
+```
+
+### 2. Create a virtual environment and install dependencies
+
+**Option A — automated (Windows / PowerShell):**
+```powershell
+.\setup.ps1
+```
+This creates `venv\`, activates it, and installs `requirements.txt`.
+
+**Option B — manual:**
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1        # PowerShell
+# source venv/bin/activate         # macOS / Linux
+pip install -r requirements.txt
+```
+
+### 3. (Recommended) Install the CUDA build of PyTorch for GPU training
+`requirements.txt` pins a CPU-compatible torch. For GPU training, reinstall the CUDA wheel
+matching your driver (CUDA 12.1 shown):
+```powershell
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+```
+
+### 4. Verify the GPU is visible
+```powershell
+python -c "import torch; print('CUDA available:', torch.cuda.is_available()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU only')"
+```
+
+### 5. Run your first experiment
+The CIFAR-10 dataset (~340 MB) downloads automatically into `data/` on first run.
+```powershell
+python run_experiment.py exp5_l2_regularization
+```
+
+---
+
+## Command Cheat-Sheet
+
+| Goal | Command |
+|------|---------|
+| Setup (Windows) | `.\setup.ps1` |
+| Install CUDA torch | `pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121` |
+| List experiment names | `python run_experiment.py --list` |
+| Run one experiment (end-to-end) | `python run_experiment.py exp5_l2_regularization` |
+| Run all 12 experiments | `python run_experiment.py --all` |
+| Rebuild reports/visuals only | `python run_experiment.py --report-only` |
+| Interactive menu | `python sequential_experiments.py` |
+| Run experiment N from menu | `python sequential_experiments.py 4` |
+| View ranked results | `python sequential_experiments.py 13` |
+| Live progress monitor | `.\MONITOR_PROGRESS.ps1` |
+| Classify your own images | `python inference.py` |
+| Inference with a specific model | `python inference.py --model exp5_l2_regularization` |
+| List trained checkpoints | `python inference.py --list-models` |
+| Provision Azure GPU VM | `.\azure\01_provision.ps1` |
+| Run jobs on Azure | `.\azure\run_remote_jobs.ps1` |
+| Pull Azure results back | `.\azure\sync_down.ps1` |
+| Tear down Azure (stop billing) | `.\azure\teardown.ps1` |
+
+---
+
 ## Project Structure
 
 ```
