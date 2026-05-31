@@ -1,0 +1,85 @@
+{
+  "total_findings": 10,
+  "findings": [
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:50:44.363506"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.3",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:50:44.367771"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:52:14.119695"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.3",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:52:14.120182"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:53:45.397616"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.3",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:53:45.399603"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:55:22.712374"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.3",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:55:22.713055"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:57:25.852388"
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier.3",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0,
+      "timestamp": "2026-05-14T14:57:25.853066"
+    }
+  ]
+}

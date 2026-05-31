@@ -1,0 +1,7 @@
+{
+  "timestamp": "20260514_145013",
+  "layers": 2,
+  "neurons_per_layer": "{'width_mult': 0.25, 'dropout_rate': 0.1}",
+  "activation_function": "ReLU",
+  "reason_for_change": "Real data training - lightweight model with batch_size=64"
+}

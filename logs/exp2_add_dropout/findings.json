@@ -1,0 +1,110 @@
+{
+  "total_findings": 15,
+  "findings": [
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.1",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.1",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.1",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.1",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.0",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "dense_layers.1",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    },
+    {
+      "type": "dead_neurons",
+      "layer": "classifier",
+      "dead_count": 0,
+      "total_neurons": 100,
+      "percentage": 0.0
+    }
+  ]
+}

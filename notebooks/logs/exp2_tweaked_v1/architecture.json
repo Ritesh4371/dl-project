@@ -1,0 +1,20 @@
+{
+  "layers": 7,
+  "neurons_per_layer": {
+    "backbone": [
+      256,
+      512,
+      1024
+    ],
+    "neck": [
+      512,
+      256
+    ],
+    "head": [
+      128,
+      64
+    ]
+  },
+  "activation_function": "relu",
+  "reason_for_change": "Initial random large architecture"
+}

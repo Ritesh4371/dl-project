@@ -1,0 +1,40 @@
+====================================================================================================
+CIFAR-10 EXPERIMENT RESULTS — FULL REPORT
+====================================================================================================
+
+RANKING BY VALIDATION LOSS (lower is better)
+----------------------------------------------------------------------------------------------------
+Rank Name                        Val Loss   Val Acc   Train Loss  Gap       Status        
+----------------------------------------------------------------------------------------------------
+1    exp5_l2_regularization      0.6576     77.5%     0.6349      +0.0228   BALANCED       *** BEST
+2    exp3_batch_norm             0.7213     74.8%     0.6308      +0.0906   BALANCED       
+3    exp1_baseline               0.7472     74.4%     0.6968      +0.0503   BALANCED       
+4    exp6_larger_network         0.8082     71.4%     1.0923      -0.2841   UNDERFITTING   
+5    exp4_batch_norm_dropout     1.0684     61.2%     1.3258      -0.2574   UNDERFITTING   
+6    exp2_add_dropout            1.1291     58.8%     1.3471      -0.2180   UNDERFITTING   
+7    exp7_smaller_network        1.1335     60.1%     1.4388      -0.3053   UNDERFITTING   
+8    exp9_large_batch_size       1.2620     53.5%     1.4673      -0.2053   UNDERFITTING   
+9    exp10_small_batch_size      1.4469     48.7%     1.7038      -0.2569   UNDERFITTING   
+10   exp11_lightweight           1.5509     43.0%     1.6798      -0.1289   UNDERFITTING   
+11   exp8_separable_conv         1.6125     40.7%     1.7179      -0.1054   UNDERFITTING   
+12   exp12_ultra_lightweight     1.6217     40.5%     1.7358      -0.1141   UNDERFITTING   
+
+====================================================================================================
+KEY FINDINGS
+====================================================================================================
+
+1. BEST PERFORMER: exp5_l2_regularization
+   - Add weight decay (L2) regularization
+   - Val Loss : 0.6576
+   - Val Acc  : 77.5%
+   - Model    : standard, batch=32, opt=adamw, sched=None
+
+2. FIT STATUS DISTRIBUTION:
+   BALANCED       3
+   UNDERFITTING   9
+
+3. RECOMMENDATIONS:
+   - Maximum accuracy ......... exp5_l2_regularization
+   - Best accuracy/speed ...... exp3_batch_norm (3x faster training)
+   - Mobile deployment ........ exp11_lightweight
+   - Embedded .................. exp12_ultra_lightweight

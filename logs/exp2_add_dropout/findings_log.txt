@@ -1,0 +1,30 @@
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:02:22.937389"}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:02:22.938558"}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:02:22.939206"}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:05:54.841267"}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:05:54.842204"}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:05:54.844440"}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:09:54.994396"}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:09:54.995421"}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:09:54.996054"}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:13:57.336120"}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:13:57.337097"}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:13:57.337714"}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:17:54.791886"}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:17:54.792850"}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0, "timestamp": "2026-05-14T14:17:54.793465"}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.0", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "dense_layers.1", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
+{"type": "dead_neurons", "layer": "classifier", "dead_count": 0, "total_neurons": 100, "percentage": 0.0}
